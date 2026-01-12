@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Room Available Status</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landingPage" class="landing-page">
+  <div class="landing-content">
+    <img src="hotel.png" alt="Hotel" class="hotel-image">
+    <h1>Welcome to Hotel</h1>
+    <p>Luxury Rooms Available</p>
+    <button class="start-button" onclick="goToApp()">Start</button>
+  </div>
+</div>
+
+<div class="glow"></div>
+
+<div id="appPage" class="phone" style="display:none;">
+
+  <div class="notch">
+    <div class="camera"></div>
+    <div class="speaker"></div>
+  </div>
+
+  <div class="btn power"></div>
+  <div class="btn volume up"></div>
+  <div class="btn volume down"></div>
+
+  <div class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="goToLanding()">← Back</button>
+      <h2>Hotel Rooms</h2>
+    </div>
+
+    <div class="filters">
+      <button onclick="filterRooms('all')">All</button>
+      <button onclick="filterRooms('available')">Available</button>
+      <button onclick="filterRooms('occupied')">Occupied</button>
+      <button onclick="filterRooms('cleaning')">Cleaning</button>
+    </div>
+
+    <div id="rooms">
+
+      <div class="card green" data-status="available">Room 101 – Available</div>
+      <div class="card red" data-status="occupied">Room 102 – Ramesh</div>
+      <div class="card yellow" data-status="cleaning">Room 103 – Cleaning</div>
+      <div class="card green" data-status="available">Room 104 – Available</div>
+      <div class="card red" data-status="occupied">Room 105 – Divya</div>
+
+      <div class="card green" data-status="available">Room 201 – Available</div>
+      <div class="card red" data-status="occupied">Room 202 – Srikanth</div>
+      <div class="card yellow" data-status="cleaning">Room 203 – Cleaning</div>
+      <div class="card green" data-status="available">Room 204 – Available</div>
+      <div class="card red" data-status="occupied">Room 205 – Anitha</div>
+
+      <div class="card green" data-status="available">Room 301 – Available</div>
+      <div class="card red" data-status="occupied">Room 302 – Teja</div>
+      <div class="card yellow" data-status="cleaning">Room 303 – Cleaning</div>
+      <div class="card green" data-status="available">Room 304 – Available</div>
+      <div class="card red" data-status="occupied">Room 305 – suresh</div>
+
+      <div class="card green" data-status="available">Room 401 – Available</div>
+      <div class="card red" data-status="occupied">Room 402 – keerthi</div>
+      <div class="card yellow" data-status="cleaning">Room 403 – Cleaning</div>
+      <div class="card green" data-status="available">Room 404 – Available</div>
+      <div class="card red" data-status="occupied">Room 405 – Akash</div>
+
+      <div class="card green" data-status="available">Room 501 – Available</div>
+      <div class="card red" data-status="occupied">Room 502 – Shiva</div>
+      <div class="card yellow" data-status="cleaning">Room 503 – Cleaning</div>
+      <div class="card green" data-status="available">Room 504 – Available</div>
+      <div class="card red" data-status="occupied">Room 505 – jayanth</div>
+      <div class="card green" data-status="available">Room 506 – Available</div>
+    </div>
+    
+    <div class="footer">
+      2024  Hotel Management System
+      http://hotelmanagementsystem.com
+      click here for more info
+      9856245575
+    </div>
+
+
+    <div class="buttons">
+      <div class="homebutton"></div>
+      <div class="sidebutton1"></div>
+      <div class="sidebutton2"></div>
+      <div class="powerbutton"></div>
+      <div class="volumeupbutton"></div>
+      <div class="volumedownbutton"></div>
+      <div class="helpbutton" onclick="showMenu()">menu</div> </div>
+  </div>
+</div>
+
+<!-- Menu Page -->
+<div id="menuPage" class="menu-page" style="display:none;">
+  <div class="menu-content">
+    <h2>Menu</h2>
+    <ul class="menu-list">
+      <li><a href="#" onclick="goToApp()">🏠 Home</a></li>
+      <li><a href="#" onclick="showBookings()">📋 Bookings</a></li>
+      <li><a href="#" onclick="showSettings()">⚙️ Settings</a></li>
+      <li><a href="#" onclick="showAbout()">ℹ️ About</a></li>
+      <li><a href="#" onclick="showContact()">📞 Contact</a></li>
+    </ul>
+    <button class="close-menu-btn" onclick="closeMenu()">Close</button>
+  </div>
+</div>
+
+<!-- Bookings Page -->
+<div id="bookingsPage" class="content-page" style="display:none;">
+  <div class="content-header">
+    <button class="back-btn-menu" onclick="showMenu()">← Back</button>
+    <h2>Bookings</h2>
+  </div>
+  <div class="content-body">
+    <p><strong>Current Bookings:</strong></p>
+    <ul>
+      <li>Room 101 - 5 nights - Check-in: Jan 15</li>
+      <li>Room 204 - 3 nights - Check-in: Jan 18</li>
+      <li>Room 504 - 7 nights - Check-in: Jan 20</li>
+    </ul>
+    <p style="margin-top: 20px;"><strong>Upcoming Availability:</strong></p>
+    <p>Many rooms will be available from January 25th onwards.</p>
+  </div>
+</div>
+
+<!-- Settings Page -->
+<div id="settingsPage" class="content-page" style="display:none;">
+  <div class="content-header">
+    <button class="back-btn-menu" onclick="showMenu()">← Back</button>
+    <h2>Settings</h2>
+  </div>
+  <div class="content-body">
+    <div class="setting-item">
+      <label>Notifications</label>
+      <input type="checkbox" checked>
+    </div>
+    <div class="setting-item">
+      <label>Dark Mode</label>
+      <input type="checkbox">
+    </div>
+    <div class="setting-item">
+      <label>Language</label>
+      <select>
+        <option>English</option>
+        <option>Spanish</option>
+        <option>French</option>
+      </select>
+    </div>
+    <button class="save-btn" onclick="showMenu()">Save Settings</button>
+  </div>
+</div>
+
+<!-- About Page -->
+<div id="aboutPage" class="content-page" style="display:none;">
+  <div class="content-header">
+    <button class="back-btn-menu" onclick="showMenu()">← Back</button>
+    <h2>About Us</h2>
+  </div>
+  <div class="content-body">
+    <p><strong>Welcome to Hotel Management System</strong></p>
+    <p>We provide the best hotel room management and booking experience.</p>
+    <p><strong>Our Features:</strong></p>
+    <ul>
+      <li>Real-time room availability</li>
+      <li>Easy online booking</li>
+      <li>24/7 Customer support</li>
+      <li>Secure payment gateway</li>
+      <li>Best price guarantee</li>
+    </ul>
+    <p style="margin-top: 20px;"><strong>Version:</strong> 1.0.0</p>
+    <p><strong>© 2026 Hotel Management System</strong></p>
+  </div>
+</div>
+
+<!-- Contact Page -->
+<div id="contactPage" class="content-page" style="display:none;">
+  <div class="content-header">
+    <button class="back-btn-menu" onclick="showMenu()">← Back</button>
+    <h2>Contact Us</h2>
+  </div>
+  <div class="content-body">
+    <div class="contact-item">
+      <strong>📞 Phone:</strong>
+      <p><a href="tel:9561858512">9561858512</a></p>
+    </div>
+    <div class="contact-item">
+      <strong>📧 Email:</strong>
+      <p><a href="mailto:info@hotel.com">info@hotel.com</a></p>
+    </div>
+    <div class="contact-item">
+      <strong>📍 Address:</strong>
+      <p>123 Hotel Street, City Center<br>
+      Hotel City, HC 12345</p>
+    </div>
+    <div class="contact-item">
+      <strong>🕐 Working Hours:</strong>
+      <p>Monday - Sunday: 24/7<br>
+      Available for bookings and inquiries</p>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+    <h1>Welcome to Our Hotel</h1>
+    <p>Check our available rooms and services.</p>
+</div>
+
+<div class="footer-section">
+    <p>&copy; 2026 Hotel Management System.All rights reserved.</p>
+</div>
+
+<div class="scroll-indicator"></div>
+<div class="scroll-bar"></div>
+
+<div class="background-decor"></div>
+<div class="background-decor2"></div>
+<div class="background-decor3"></div>
+
+<div class="overlay"></div>
+<div class="model-popup">
+    <div class="model-content">
+        <span class="close-button">&times;</span>
+        <h2>Model Popup</h2>
+        <p>This is a sample model popup content.</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
